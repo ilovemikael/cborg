@@ -101,7 +101,6 @@ instance Monad PP where
     Left s -> Left s
     Right (toks', ind', ss', x) -> let PP g' = g x
       in g' toks' ind' ss'
-  return = pure
 
 instance Fail.MonadFail PP where
   fail s = PP $ \_ _ _ -> Left s

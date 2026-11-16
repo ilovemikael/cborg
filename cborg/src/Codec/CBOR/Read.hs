@@ -181,8 +181,6 @@ instance Applicative (IncrementalDecoder s) where
     (<*>) = ap
 
 instance Monad (IncrementalDecoder s) where
-    return = pure
-
     {-# INLINE (>>=) #-}
     m >>= f = IncrementalDecoder $ \k ->
                 unIncrementalDecoder m $ \x ->

@@ -144,9 +144,6 @@ instance Monoid Encoding where
   mempty = Encoding (\ts -> ts)
   {-# INLINE mempty #-}
 
-  mappend = (<>)
-  {-# INLINE mappend #-}
-
   mconcat = foldr (<>) mempty
   {-# INLINE mconcat #-}
 

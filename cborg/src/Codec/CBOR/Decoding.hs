@@ -291,8 +291,6 @@ instance Applicative (Decoder s) where
 
 -- | @since 0.2.0.0
 instance Monad (Decoder s) where
-    return = pure
-
     {-# INLINE (>>=) #-}
     (>>=) = \dm f -> Decoder $ \k -> runDecoder dm (\m -> runDecoder (f m) k)
 
